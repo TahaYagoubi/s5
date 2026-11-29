@@ -1,4 +1,5 @@
  Exercice 1
+
 <html>
 
  <head>
@@ -8,7 +9,7 @@
  </head>
 
  <body>
-        <php echo "hello world <br>";
+        <?php echo "hello world <br>";
         $var = "En francais:";
         echo $var;
         $var2 = "Bjr tout <strong> le monde </strong> </br>";
@@ -24,14 +25,11 @@
         ?> 
  </body>
 
- </html>// script.js
-document.getElementByld("go").onclick = () =>{
-const n = Math.floor(Math.random() * 100) + 1;
-document.getElementByld("out").textContent = "Nombre tiré : " + n; 
+ </html>
 
  Exercice 2
 
-  <!DOCTYPE html>
+<html>
  <html lang="francais">
 
  <head>
@@ -39,7 +37,7 @@ document.getElementByld("out").textContent = "Nombre tiré : " + n;
  </head>
 
  <body>
-   <php
+   <?php
     $notes = array("do", "re", "mi", "fa", "sol", "la", "si", "do");
     echo implode(" ", $notes);
     $tableau[] = $notes;
@@ -79,9 +77,10 @@ document.getElementByld("out").textContent = "Nombre tiré : " + n;
  </body>
 
  </html> 
- exercice 3 
+ 
+  exercice 3 
 
- <!DOCTYPE html>
+<html>
  <html lang="francais">
 
  <head>
@@ -99,23 +98,169 @@ document.getElementByld("out").textContent = "Nombre tiré : " + n;
     echo "=" . strrev($texte) . "<br>";
     ?>
  </body>
-
  </html>
- 
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 4 - Expressions régulières</title>
+</head>
+<body>
+
+<h2>Exercice 4 - Expressions régulières</h2>
+
+<?php
+// PARTIE 1 : VALIDATION AVEC preg_match()
+$email = "test@example.com";
+$telephone = "06-12-34-56-78";
+$date = "15/07/2025";
+echo "<h3>1. Validation</h3>";
+// Vérification email
+if (preg_match('/^[\w.-]+@[\w.-]+\.[a-z]{2,}$/i', $email)) {
+    echo "Email valide<br>";
+} else {
+    echo "Email invalide<br>";
+}
+// Vérification téléphone
+if (preg_match('/^0[5-7]([ .-]?\d{2}){4}$/', $telephone)) {
+    echo "Téléphone valide<br>";
+} else {
+    echo "Téléphone invalide<br>";
+}
+// Vérification date
+if (preg_match('/^\d{2}\/\d{2}\/\d{4}$/', $date)) {
+    echo "Date valide<br>";
+} else {
+    echo "Date invalide<br>";
+}
+// PARTIE 2 : REMPLACEMENT AVEC preg_replace()
+echo "<h3>2. Remplacement</h3>";
+
+// Masquer une adresse email
+$email = "adnane.mahraz@example.com";
+$emailMasque = preg_replace(
+    '/^([a-z])[a-z]+\.([a-z])[a-z]+(@.+)$/i',
+    '$1*****.$2*****$3',
+    $email
+);
+echo "Email masqué : " . $emailMasque . "<br>";
+// Nettoyer un numéro de téléphone
+$telephone = "+212 (0)6-12.34 56 78";
+
+$telephone = preg_replace(
+    '/^\+212\s*\(0\)/',
+    '0',
+    $telephone
+);
+$telephone = preg_replace('/\D/', '', $telephone);
+echo "Téléphone nettoyé : " . $telephone . "<br>";
+
+$date = "2025-07-15";
+$dateFormatee = preg_replace(
+    '/^(\d{4})-(\d{2})-(\d{2})$/',
+    '$3/$2/$1',
+    $date
+);
+echo "Date formatée : " . $dateFormatee . "<br>";
+// PARTIE 3 : DÉCOUPAGE AVEC preg_split()
+echo "<h3>3. Découpage</h3>";
+// Découper une phrase
+$texte = "Bonjour! Comment allez-vous aujourd'hui?";
+
+$mots = preg_split("/[!?\s'-]+/", $texte, -1, PREG_SPLIT_NO_EMPTY);
+echo "Les mots :<br>";
+
+foreach ($mots as $mot){
+    echo $mot . "<br>";
+}
+// Découper une adresse IP
+$ip = "192.168.1.1";
+$partiesIP = preg_split('/\./', $ip);
+
+echo "<br>Les parties de l'adresse IP :<br>";
+foreach ($partiesIP as $partie) {
+    echo $partie . "<br>";
+}
+?>
+</body>
+</html>
+
  <!-- exercice 5 -->
+ 
+ index.html
+ 
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Exercice 5 - Conversion MAD EUR</title>
+</head>
+<body>
+<h2>Conversion des dirhams en euros</h2>
+<?php
+require_once 'conversion.php';
+require_once 'somme.php';
+require_once 'affichage.php';
+// Déclaration du taux
+const TAUX_EURO = 0.091;
+// Tableau des montants en dirhams
+$montantsDirham = [100, 250, 50, 300];
+// Appel de la fonction de conversion
+$montantsEuro = convertir($montantsDirham, TAUX_EURO);
+// Appel de la fonction de somme
+$totalEuro = calculerSomme($montantsEuro);
+// Affichage du tableau
+afficherTableau($montantsDirham, $montantsEuro);
+// Affichage du total
+echo "<p>Total EUR : " . $totalEuro . "</p>";
+?>
+</body>
+</html>
+conversion.php
 
- <!DOCTYPE html>
- <html lang="francais">
+<?php
+function convertir(array $montants, float $taux): array {
+    $resultats = [];
+    foreach ($montants as $montant) {
+        $resultats[] = $montant * $taux;
+    }
+    return $resultats;
+}
+?>
 
- <head>
+somme.php
+ 
+<?php
+function calculerSomme(array $montantsEuro): string {
+    $somme = array_sum($montantsEuro);
+    return number_format($somme, 2, ',', ' ');
+}
+?>
 
- </head>
+affichage.php 
+ 
+<?php
+function afficherTableau(
+    array $montantsDirham,
+    array $montantsEuro
+): void {
+    echo "<table border='1'>";
+    echo "<tr>";
+    echo "<th>N°</th>";
+    echo "<th>Montant (MAD)</th>";
+    echo "<th>Montant (EUR)</th>";
+    echo "</tr>";
 
- <body>
-   <?php
-      $index.php
-      $conversion.php
-    ?>
- </body>
+    for ($i = 0; $i < count($montantsDirham); $i++) {
+        echo "<tr>";
+        echo "<td>" . ($i + 1) . "</td>";
+        echo "<td>" . number_format($montantsDirham[$i], 2, ',', ' ') . "</td>";
+        echo "<td>" . number_format($montantsEuro[$i], 2, ',', ' ') . "</td>";
+        echo "</tr>";
+    }
+    echo "</table>";
+}
+?>
 
- </html>
