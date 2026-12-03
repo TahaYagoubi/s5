@@ -1,4 +1,4 @@
-/* Exercice 1
+ // Exercice 1
 #include <iostream> 
 #include <iomanip>
 #include <vector>
@@ -63,10 +63,10 @@ int main(){
     int x = compterAuDessus(notes,seuil);
     cout << "Notes en haut du seuil" << x << endl;
     return 0;
-}*/
+}
 
-// Exercice 2
-/*
+ // Exercice 2
+
 #include <iostream>
 #include <string>
 #include <vector>
