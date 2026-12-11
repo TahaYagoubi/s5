@@ -1,0 +1,81 @@
+
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Inscription à une formation</title>
+</head>
+
+<body>
+
+<label for="Nom">Nom :</label>
+<input type="text" id="Nom" placeholder="Votre nom"><br>
+
+<label for="Age">Age :</label>
+<input type="number" id="Age" placeholder="Votre âge"><br>
+
+<input type="radio" name="Filiere" value="Informatique">Informatique<br>
+<input type="radio" name="Filiere" value="Reseaux">Réseaux<br>
+<input type="radio" name="Filiere" value="Gestion">Gestion<br>
+
+<label>Langages maîtrisés</label><br>
+
+<input type="checkbox" value="HTML">HTML<br>
+<input type="checkbox" value="CSS">CSS<br>
+<input type="checkbox" value="JavaScript">JavaScript<br>
+
+<button id="btn" type="button">Valider</button>
+
+<div id="res"></div>
+
+<script>
+
+const btn = document.getElementById("btn");
+const res = document.getElementById("res");
+
+btn.addEventListener("click", function(){
+
+    let nom = document.getElementById("Nom").value;
+    let age = Number(document.getElementById("Age").value);
+    
+    let filiere = document.querySelector("input[name='Filiere']:checked");
+
+    let langages = [];
+
+    document.querySelectorAll("input[type='checkbox']").forEach(c => {
+        if(c.checked){
+            langages.push(c.value);
+        }
+    });
+
+    if(nom.trim() === "" || document.getElementById("Age").value === "" || !filiere){
+        res.innerHTML = "Informations manquantes";
+        return;
+    }
+
+    if(langages.length === 0){
+        res.innerHTML = "Sélectionner au moins un langage";
+        return;
+    }
+
+    let decision;
+    if(age >= 18 && langages.length >= 2){
+        decision = "Accepté";
+    }
+    else if(age >= 18 || langages.length >= 2){
+        decision = "À étudier";
+    }
+    else{
+        decision = "Refusé";
+    }
+    res.innerHTML =
+        "Nom : " + nom + "<br>" +
+        "Age : " + age + "<br>" +
+        "Filière : " + filiere.value + "<br>" +
+        "Langages : " + langages.join(", ") + "<br>" +
+        "Décision : " + decision;
+
+});
+
+</script>
+</body>
+</html>
