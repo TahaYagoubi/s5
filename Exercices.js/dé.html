@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<meta charset UTF-8>
+<head>
+    <title>
+        lancer un dé
+    </title>
+</head>
+
+<body>
+
+<p id = "Res">Clique sur le bouton pour jouer</p>
+
+<button id = "btn" type ="button"> Lancer </button>
+
+<p> 
+    Paire :<span id = "cptPaire"> 0 </span><br>
+    Impaire :<span id = "cptImpaire"> 0 </span>
+</p>
+<script>
+
+const Res = document.getElementById("Res");
+const btn = document.getElementById("btn");
+const compteurPaire = document.getElementById("cptPaire");
+const compteurImpaire = document.getElementById("cptImpaire");
+
+let cptPaire = 0;
+let cptImpaire = 0;
+
+    function lancerde(){
+        const res = Math.floor(Math.random()* 6) + 1;
+
+        if(Res % 2 === 0){
+            Res.textContent = "Pair";
+            cptPaire ++;
+            compteurPaire.textContent = cptPaire;
+        }
+        else{
+            Res.textcontent = "Impair";
+            cptImpaire ++;
+            compteurImpaire.textContent= cptImpaire;
+        }
+    }
+    btn.addEventListener("click", lancerde);
+</script>
+</body>
+</html>
