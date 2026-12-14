@@ -15,9 +15,9 @@ rectangle():largeur(1),hauteur(1){
 
 }
 cpt = 0;
-rectangle(double l, double h):: largeur(l), hauteur(h) {}
+rectangle(double l, double h) : largeur(l), hauteur(h) {}
     largeur = l;
-    hauteur = 1;
+    hauteur = h;
     cpt++;
     cout << "constructeur :" << endl;
 }
@@ -262,7 +262,72 @@ int main (){
     
 return 0;
 }
+// exercice 4
 
+#include <iostream>
+#include <iomanip>
+ #include <string>
 
+using namespace std;
 
+class Produit{
 
+private:
+
+string nom;
+double prix;
+int quantite;
+
+public:
+
+Produit (string n, double p, int q) : nom(n) , prix(p) , quantite(q){
+    cout << "[+] Produit " << nom << " cree " << endl;
+}
+
+~ Produit (){
+    cout << "[-] Produit " << nom << " detruit " << endl;
+}
+
+bool vendre (int nombre){
+    if(nombre <= 0 || nombre > quantite){
+        return false;
+    }
+    else{
+        quantite -= nombre;
+        return true;
+    }
+}
+
+void ajouterStock (int nombre){
+    if(nombre > 0){
+       quantite += nombre;
+    }
+}
+
+double valeurStock () const{
+    return prix * quantite;
+}
+
+void afficher () const{
+    cout << "Nom" << nom << endl;
+    cout << "Prix" << prix << endl;
+    cout << "Quantite" << quantite << endl;
+
+}
+
+};
+
+int main (){
+cout << fixed << setprecision (2) ;
+
+Produit p1("Stylo", 2.5, 100);
+p1.afficher();
+Produit *p2 = new Produit ("Cahier", 12, 40);
+p2->vendre(15);
+p2->afficher();
+
+delete p2;
+p2 NULL;
+
+return 0;
+}
