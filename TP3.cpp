@@ -14,30 +14,32 @@ public:
 rectangle():largeur(1),hauteur(1){
 
 }
-rectangle(double l, double h){
-largeur = l;
-hauteur = h;
-cpt++;
+cpt = 0;
+rectangle(double l, double h):: largeur(l), hauteur(h) {}
+    largeur = l;
+    hauteur = 1;
+    cpt++;
+    cout << "constructeur :" << endl;
 }
-rectangle(double largeur, double hauteur){
+/*rectangle(double largeur, double hauteur){
     this -> largeur = largeur;
     this -> hauteur = hauteur;
-}
+}*/
 //2eme methode: rectangle(double l, double h):largeur(l), hauteur(h){}
 ~rectangle(){
-    count << "Destructeur" << endl;
+    cout << "Destructeur" << endl;
 }
 double aire() const{
      return largeur * hauteur;
 }
-double Perimetre(){
-    return 2*(hauteur * largeur);
+double Perimetre() const{
+    return 2*(hauteur + largeur);
 }
 bool estcarre() const{
     return largeur == hauteur;
 }
 bool redimensionner(double largeur, double hauteur){
-    if(Largeur =< 0 || hauteur =< 0){
+    if(largeur <= 0 || hauteur <= 0){
         return false;
     }
     else{
@@ -46,33 +48,46 @@ bool redimensionner(double largeur, double hauteur){
         return true;
     }
 }
+};
+const Rectangle& plusGrand(const Rectangle& a, const Rectangle& b) {
+    if (a.aire() >= b.aire()) {
+        return a;
+    }
+    return b;
+}
+// & : évite de copier l'objet.
+// const : empêche de modifier l'objet retourné.
 void afficher() const{
 
-    cout << Largeur << "x" << hauteur;
-    cout << "L'aire" << aire();
-    cout << "Perimetre" << Perimetre();
+    cout << "Largeur : " <<largeur << "Hauteur : " << hauteur;
+    cout << "L'aire : " << aire();
+    cout << "Perimetre : " << Perimetre();
+    cout << "Rectangle : " << plusGrand();
     if (estcarre()){
         cout << "carre"; 
     }
-}
+
 
 int main(){
+    int cpt = 0;
     rectangle r1;
     rectangle r2(4,3);
     rectangle r3(5,5);
+    r1.afficher();
     r2.afficher();
     r3.afficher();
-    if(r2.redimensionner(2.2))
+    if(r2.redimensionner(2,2)){
     cout << "ok";
-    Rectangle :: afficher();
-    Rectangle *R = new Rectangle(4,2);
+    cpt ++;
+    }
     cout << fixed << setprecision(2);
+    plusGrand(r1,r2);
     return 0;
 }
 
 
 //exercice 2
-#include <iostream >
+#include <iostream>
  #include <iomanip>
  #include <string>
  using namespace std;
@@ -87,40 +102,56 @@ double solde;
 public:
 
 CompteBancaire (string nom, double soldeInitial = 0){
-    nom = titulaire;
-    soldenitiale = solde;
-     cout << "Constructeur" << endl;
+    titulaire = nom;
+    solde = soldeInitial;
+    cout << "[Construction] Compte de " << titulaire
+         << " cree avec " << solde << " DH" << endl;
 }
+
 ~ CompteBancaire (){
-    cout << "Destructeur" << endl;
+     cout << "[Destruction] Compte de "
+         << titulaire << " ferme" << endl;
+}
 }
 
 bool deposer (double montant){
     if(montant <= 0){
         cout << "montant refusee" << endl;
+        return false;
     }
+    solde += montant;
+    return true;
+}
 }
 
 bool retirer (double montant){
-    if(montant > solde){
+    if(montant <= 0 || montant > solde){
         cout << "Solde insuffisant" << endl;
+        return false;
+    }
+    else{
+        solde = solde - montant;
+    return true;
     }
 }
 
 bool transferer (CompteBancaire &destinataire, double montant){
-    montant = destinataire;
-    this -> destinataire = montant;
+    
+    if(&destinataire == this){
+        return false;
 }
-
-void afficher (){
-    cout << "Depot" << deposer() << endl;
-    cout << "retirer" << retirer() << endl;
-    cout << "transfer" << transferer() << endl;
+    else if (retirer(montant)) {
+        destinataire.deposer(montant);
+        return true;
+    }
+     return false;
+}
+void afficher () const{
+    cout << "Solde en DH:" << solde << endl;
+    cout << "Titulaire : " << titulaire << endl;
 }
 };
-
  int main (){
-
 cout << fixed << setprecision (2) ;
 CompteBancaire C1("Marwa", 1000);
 CompteBancaire C2("Hiba");
