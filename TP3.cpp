@@ -39,10 +39,10 @@ bool estcarre() const{
     return largeur == hauteur;
 }
 bool redimensionner(double largeur, double hauteur){
-    if(largeur <= 0 || hauteur <= 0){
+    if (largeur <= 0 || hauteur <= 0){
         return false;
     }
-    else{
+    else {
         this -> largeur = largeur;
         this -> hauteur = hauteur;
         return true;
@@ -63,7 +63,7 @@ void afficher() const{
     cout << "L'aire : " << aire();
     cout << "Perimetre : " << Perimetre();
     cout << "Rectangle : " << plusGrand();
-    if (estcarre()){
+    if (estcarre ()){
         cout << "carre"; 
     }
 
@@ -71,17 +71,17 @@ void afficher() const{
 int main(){
     int cpt = 0;
     rectangle r1;
-    rectangle r2(4,3);
-    rectangle r3(5,5);
-    r1.afficher();
-    r2.afficher();
-    r3.afficher();
-    if(r2.redimensionner(2,2)){
+    rectangle r2 (4,3);
+    rectangle r3 (5,5);
+    r1.afficher ();
+    r2.afficher ();
+    r3.afficher ();
+    if(r2.redimensionner (2,2)){
     cout << "ok";
     cpt ++;
     }
-    cout << fixed << setprecision(2);
-    plusGrand(r1,r2);
+    cout << fixed << setprecision (2);
+    plusGrand (r1,r2);
     return 0;
 }
 
@@ -115,7 +115,7 @@ CompteBancaire (string nom, double soldeInitial = 0){
 }
 
 bool deposer (double montant){
-    if(montant <= 0){
+    if (montant <= 0){
         cout << "montant refusee" << endl;
         return false;
     }
@@ -125,11 +125,11 @@ bool deposer (double montant){
 }
 
 bool retirer (double montant){
-    if(montant <= 0 || montant > solde){
+    if (montant <= 0 || montant > solde){
         cout << "Solde insuffisant" << endl;
         return false;
     }
-    else{
+    else {
         solde = solde - montant;
     return true;
     }
@@ -137,7 +137,7 @@ bool retirer (double montant){
 
 bool transferer (CompteBancaire &destinataire, double montant){
     
-    if(&destinataire == this){
+    if (&destinataire == this){
         return false;
 }
     else if (retirer(montant)) {
@@ -153,18 +153,20 @@ void afficher () const{
 };
  int main (){
 cout << fixed << setprecision (2) ;
-CompteBancaire C1("Marwa", 1000);
-CompteBancaire C2("Hiba");
-C1.deposer(250);
-C1.transferer(C2, 400);
-C1.transferer(C1, 10);
-C2.retirer(1000);
-C1.afficher();
-C2.afficher();
+CompteBancaire C1 ("Marwa", 1000);
+CompteBancaire C2 ("Hiba");
+C1.deposer (250);
+C1.transferer (C2, 400);
+C1.transferer (C1, 10);
+C2.retirer (1000);
+C1.afficher ();
+C2.afficher ();
 
 return 0;
 
 }
+
+//exercice 3
 
 #include <iostream >
 #include <iomanip>
@@ -184,50 +186,83 @@ public:
 Etudiant (string nomEtudiant, int nombreNotes){
     nom = nomEtudiant;
     nbNotes = nombreNotes;
-    notes = 0;
-    cout << "Constructeur" << endl;
+    notes = new float[nbNotes];
+    for (int i = 0 ; i < nbNotes ; i++){
+        notes[i] = 0;
+    }
+    cout << "[Constructeur] Nom : " << nom << "nbNotes : " << nbNotes << endl;
 }
 
 Etudiant (const Etudiant &autre){
-
+    nbNotes = autre.nbNotes;
+    nom = autre.nom;
+    notes = new float[nbNotes];
+    for (int i = 0 ; i < nbNotes ; i++){
+        notes[i] = autre.notes[i];
+    }
+    cout << "Constructeur de copie:" << << endl;
 }
 
 ~ Etudiant (){
-    cout << "Destructeur" << endl;
-    cout << "Memoire liberee" << endl;
+    delete[] notes;
+    cout << "[Destructeur] Memoire liberee" << endl;
 }
 
-bool modifierNote (int indice, float valeur){
-
+bool modifierNote (int indice, float valeur) bool{
+    if (indice < 0 || indice >= nbNotes || valeur < 0 || valeur > 20) {
+        return false;
+    }
+    notes[indice] = valeur;
+    return true;
 }
 
 void renommer (string nouveauNom){
-    
+     nom = nouveauNom;
 }
 
-float moyenne (){
-    
+float moyenne ()const {
+
+    if (nbNotes == 0)
+        return 0;
+
+    float moy = 0;
+
+    for (int i = 0; i < nbrNotes ; i ++){
+       moy += notes[i];
+    }
+
+    return moy / nbrNotes;
 }
 
 void afficher (){
-
+    cout << "Nom de l'etudiant : " << nom << endl;
+    cout << "Le nombre des notes : " << nbrNotes << endl;
+    for (int i = 0; i < nbNotes; i++) {
+        cout << "Note " << i << " : " << notes[i] << endl;
+    }
+    cout << "Moyenne de la classe : " << moyenne()<< endl;
 }
 };
 
 int main (){
+    cout << fixed << setprecision (2) ; 
 
+    Etudiant e1("Amina", 3);
+    e1.modifierNote(5, 14);
 
+    Etudiant e2 = e1;
 
-tableau alloue avec new
-
-
-
-const;
-
-cout << fixed << setprecision (2) ; 
-
-// A completer
-
+    e2.renommer ("Copie");
+    e2.modifierNote(0, 20);
+    cout << "Etudiant 1 :" << endl;
+    e1.afficher();
+    cout << "Etudiant 2 :" << endl;
+    e2.afficher();
+    const;
+    
 return 0;
+}
+
+
 
 
