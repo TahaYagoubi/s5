@@ -7,21 +7,23 @@
 </head>
 
 <body>
-    <link src ="login.php">"Créer un nouveau compte" </link>
+    <a href ="login.php">"Créer un nouveau compte" </a>
     <?php echo "hello world <br>";
     try{
-     $pdo = new PDO("mysal:host=localhostdbname = port = 3306", $user, $pass);
+     $pdo = new PDO("mysql:host=localhost;dbname = scott;port = 3307", "root", "");
      $pdostat = $pdo -> query("SELECT" FROM user");
      foreach($pdostat -> fetchALL(PDO:: FETCH_ASSOC) as $ligne){
      echo implode(':', $ligne){
-     echo implode(':', $ligne) "<br>";
+     echo implode(':', $ligne) . "<br>";
      }
      }
-     catch(Exception $e){
+     catch(PDOException $e){
      echo "Erreur : " .$e -> getMessage();
      }
      }
-    list_option($elements, $nomListe);
+    function list_option($elements, $nomListe){
+    echo "<input list = '$nomliste' name = '$nomListe'>";
+    }
     list_modifiable($elements, $nomListe);
     ?>
 </body>
