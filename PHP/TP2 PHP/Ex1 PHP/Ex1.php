@@ -220,13 +220,12 @@
             <img class="mb-4" src="./assets/emsi.png" alt="" width="100%" height="80">
             <h1 class="h3 mb-3 fw-normal">Authentification</h1>
             <?php
-            require_once("db.php");
+            require_once(__DIR__ . "/db.php");//__DIR__ permet de préciser à PHP que le fichier à rechercher se trouve dans le dossier contenant Ex1.php.
             $db = new DataBase();
             $pdo = $db->openDB();
             if (isset($_POST['login']) && !empty($_POST['login'])) {
                 if (isset($_POST['passwd']) && !empty($_POST['passwd'])) {
-
-                    $pdo_statment = $pdo->prepare("SELECT * FROM passwd WHERE LOGIN=? AND PASS=?");
+                    $pdo_statment = $pdo->prepare("SELECT * FROM passwd WHERE login=? AND passwd=?");
                     $pdo_statment->execute(
                         array(
                             $_POST['login'],
