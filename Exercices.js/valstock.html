@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+Quantité : <input type="number" id="qte" value="10"><br>
+Prix unitaire (DH) : <input type="number" id="prix" value="25"><br>
+<button id="calculer">Calculer</button>
+<p id="resultat"></p>
+
+<script>
+$(function () {
+    $("#calculer").on("click", function () {
+        var qte = Number($("#qte").val());
+        var prix = Number($("#prix").val());
+        $("#resultat").text("Valeur du stock : " + (qte * prix) + " DH");
+    });
+});
+</script>
+</body>
+</html>

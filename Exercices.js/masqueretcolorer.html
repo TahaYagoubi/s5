@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+.urgent {
+    color: red;
+    font-weight: bold;
+}
+</style>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<button id="details">Afficher / masquer</button>
+<button id="marquer">Marquer urgent</button>
+<p id="commande">Commande C001 : 40 cartons pour Fès</p>
+
+<script>
+$(function () {
+    $("#details").on("click", function () {
+        $("#commande").slideToggle();
+    });
+    $("#marquer").on("click", function () {
+        $("#commande").toggleClass("urgent");
+    });
+});
+</script>
+</body>
+</html>
